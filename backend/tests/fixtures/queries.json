@@ -1,0 +1,65 @@
+[
+  {
+    "id": "Q001",
+    "category": "entity_lookup",
+    "question": "Find the Entity node for jurisdiction GB and company number 12345678.",
+    "expected_keywords": ["Entity", "entity_id", "jurisdiction_code", "company_number", "name"],
+    "expected_behavior": "Resolve the composite entity_id as GB|12345678 and return the node properties."
+  },
+  {
+    "id": "Q002",
+    "category": "relationship_traversal",
+    "question": "Which entities are directly connected to GB|12345678 through any RELATIONSHIP edge?",
+    "expected_keywords": ["Entity", "RELATIONSHIP", "subject_entity_jurisdiction_code", "subject_entity_company_number", "object_entity_jurisdiction_code", "object_entity_company_number"],
+    "expected_behavior": "Traverse all incoming and outgoing relationship edges for the selected entity."
+  },
+  {
+    "id": "Q003",
+    "category": "relationship_type_filter",
+    "question": "Show all relationship edges where the relationship type is ownership.",
+    "expected_keywords": ["RELATIONSHIP", "relationship_type", "ownership"],
+    "expected_behavior": "Filter the graph by relationship_type and return both endpoint entities and edge metadata."
+  },
+  {
+    "id": "Q004",
+    "category": "ownership_threshold",
+    "question": "Which entities have at least 50% share ownership with another entity?",
+    "expected_keywords": ["RELATIONSHIP", "min_share_ownership", "max_share_ownership", "threshold"],
+    "expected_behavior": "Query relationships where ownership is at least 50 percent in either minimum or maximum value."
+  },
+  {
+    "id": "Q005",
+    "category": "voting_rights",
+    "question": "List all relationships with voting rights between 25% and 75%.",
+    "expected_keywords": ["RELATIONSHIP", "min_voting_rights", "max_voting_rights", "voting_rights"],
+    "expected_behavior": "Filter by percentage_min_voting_rights and percentage_max_voting_rights ranges."
+  },
+  {
+    "id": "Q006",
+    "category": "date_range",
+    "question": "Find relationships that started after 2020-01-01 and ended before 2024-12-31.",
+    "expected_keywords": ["RELATIONSHIP", "start_date", "end_date"],
+    "expected_behavior": "Filter relationship edges by start_date and end_date range values."
+  },
+  {
+    "id": "Q007",
+    "category": "aggregation",
+    "question": "How many relationships does each entity have?",
+    "expected_keywords": ["Entity", "COUNT", "RELATIONSHIP", "degree"],
+    "expected_behavior": "Count inbound and outbound relationship edges per entity and aggregate by node."
+  },
+  {
+    "id": "Q008",
+    "category": "entity_match",
+    "question": "Which companies in jurisdiction GB are connected to entity GB|12345678?",
+    "expected_keywords": ["Entity", "jurisdiction_code", "company_number", "entity_id"],
+    "expected_behavior": "Use the jurisdiction and company number fields to identify related entities in the same jurisdiction."
+  },
+  {
+    "id": "Q009",
+    "category": "relationship_metadata",
+    "question": "Return the full metadata for relationship_id ABC12345, including share and voting values.",
+    "expected_keywords": ["RELATIONSHIP", "relationship_id", "min_share_ownership", "max_share_ownership", "min_voting_rights", "max_voting_rights", "number_of_shares"],
+    "expected_behavior": "Look up a specific relationship edge by relationship_id and return all attached properties."
+  }
+]

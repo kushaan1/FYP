@@ -1,0 +1,1 @@
+{"dependencies":{"cytoscape":"^3.30.2","react":"^19.2.8","react-dom":"^19.2.8"},"devDependencies":{"@vitejs/plugin-react":"^6.1.1","vite":"^8.3.0"},"name":"fyp-graph-query-frontend","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"0.2.0"}
